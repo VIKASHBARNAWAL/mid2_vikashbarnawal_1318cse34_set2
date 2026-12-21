@@ -1,0 +1,31 @@
+### Install the "REST Client" extension in VS Code, then click "Send Request" above each block.
+
+### 1. Register
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "mypassword123"
+}
+
+### 2. Login (copy the token from the response)
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "mypassword123"
+}
+
+### 3. Profile with valid token (paste your token below)
+GET http://localhost:3000/profile
+Authorization: Bearer PASTE_YOUR_TOKEN_HERE
+
+### 4. Profile with NO token -> 401
+GET http://localhost:3000/profile
+
+### 5. Profile with invalid token -> 401
+GET http://localhost:3000/profile
+Authorization: Bearer this.is.not.valid
